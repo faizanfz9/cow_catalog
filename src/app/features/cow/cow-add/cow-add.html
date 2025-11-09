@@ -1,0 +1,162 @@
+<section class="addCow">
+  <p-card header="Add Cow" class="add-cow-card">
+    <form class="addCowForm" [formGroup]="cowForm" (ngSubmit)="onAddCow()">
+      <div class="form-section">
+        <h6 class="section-title mb-3">Basic Information</h6>
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Ear Tag <span class="required">*</span></label>
+            <input 
+              type="text" 
+              formControlName="id"
+              pInputText 
+              class="w-100" 
+              placeholder="Enter Tag"
+              [class.ng-invalid]="cowForm.get('id')?.invalid && cowForm.get('id')?.touched" />
+            @if (cowForm.get('id')?.hasError('required') && cowForm.get('id')?.touched) {
+              <small class="error-message">Ear Tag is required</small>
+            }
+            @if (cowForm.get('id')?.hasError('isEarTagExists') && cowForm.get('id')?.touched) {
+              <small class="error-message">Ear Tag already exists. Please use a unique tag.</small>
+            }
+          </div>
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Gender <span class="required">*</span></label>
+            <p-select 
+              formControlName="sex"
+              [options]="gender"
+              placeholder="Select Gender" 
+              class="w-100"
+              [class.ng-invalid]="cowForm.get('sex')?.invalid && cowForm.get('sex')?.touched" />
+            @if (cowForm.get('sex')?.invalid && cowForm.get('sex')?.touched) {
+              <small class="error-message">Gender is required</small>
+            }
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Pen <span class="required">*</span></label>
+            <p-select 
+              formControlName="pen"
+              [options]="pen"
+              placeholder="Select Pen" 
+              class="w-100"
+              [class.ng-invalid]="cowForm.get('pen')?.invalid && cowForm.get('pen')?.touched" />
+            @if (cowForm.get('pen')?.invalid && cowForm.get('pen')?.touched) {
+              <small class="error-message">Pen is required</small>
+            }
+          </div>
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Status <span class="required">*</span></label>
+            <p-select 
+              formControlName="status"
+              [options]="status"
+              placeholder="Select Status" 
+              class="w-100"
+              [class.ng-invalid]="cowForm.get('status')?.invalid && cowForm.get('status')?.touched" />
+            @if (cowForm.get('status')?.invalid && cowForm.get('status')?.touched) {
+              <small class="error-message">Status is required</small>
+            }
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Weight (kg)</label>
+            <input 
+              type="number" 
+              formControlName="weight"
+              pInputText 
+              class="w-100" 
+              placeholder="Enter Weight"
+              min="0.01"
+              step="0.01"
+              [class.ng-invalid]="cowForm.get('weight')?.invalid && cowForm.get('weight')?.touched" />
+            @if (cowForm.get('weight')?.invalid && cowForm.get('weight')?.touched) {
+              <small class="error-message">Weight must be a positive number</small>
+            }
+          </div>
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Last Event Date</label>
+            <p-datepicker 
+              formControlName="lastEventDate"
+              class="w-100" 
+              placeholder="Select Date"
+              [showIcon]="true"
+              [maxDate]="maxDate"
+              appendTo="body" />
+          </div>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h6 class="section-title mb-0">Events</h6>
+          <p-button 
+            type="button" 
+            label="Add Event" 
+            icon="pi pi-plus" 
+            [outlined]="true"
+            size="small"
+            (onClick)="addEvent()" />
+        </div>
+        
+        <ng-container formArrayName="events">
+          @for(item of this.events.controls; track $index) {
+            <div class="event-item mb-3" [formGroupName]="$index">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <span class="event-number">Event {{ $index + 1 }}</span>
+                @if (events.length > 1) {
+                  <p-button 
+                    type="button" 
+                    icon="pi pi-times" 
+                    [text]="true"
+                    [rounded]="true"
+                    severity="danger"
+                    size="small"
+                    (onClick)="removeEvent($index)" />
+                }
+              </div>
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Event Date</label>
+                  <p-datepicker 
+                    formControlName="date"
+                    class="w-100" 
+                    placeholder="Select Event Date"
+                    [showIcon]="true"
+                    [maxDate]="maxDate"
+                    appendTo="body" />
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Event Description</label>
+                  <input 
+                    type="text" 
+                    formControlName="description"
+                    pInputText 
+                    class="w-100" 
+                    placeholder="Enter Description" />
+                </div>
+              </div>
+            </div>
+          }
+        </ng-container>
+      </div>
+
+      <div class="form-actions">
+        <p-button 
+          type="button" 
+          label="Cancel" 
+          [outlined]="true"
+          severity="secondary"
+          (onClick)="router.navigate(['/'])" />
+        <p-button 
+          type="submit" 
+          label="Add Cow" 
+          icon="pi pi-check"
+          [disabled]="cowForm.invalid" />
+      </div>
+    </form>
+  </p-card>
+</section>

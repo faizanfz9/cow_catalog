@@ -1,0 +1,57 @@
+<section class="cowList">
+  <div class="row align-items-center mb-3">
+    <div class="col-1">
+      <h6>Filters:</h6>
+    </div>
+    <div class="col-md mb-3 mb-sm-0">
+      <p-iconfield class="w-100">
+        <p-inputicon class="pi pi-search" />
+        <input 
+          type="text" 
+          pInputText 
+          placeholder="Search by Tag Number" 
+          class="w-100"
+          [(ngModel)]="searchText"
+          (ngModelChange)="updateQueryParams()" />
+      </p-iconfield>
+    </div>
+    <div class="col-md mb-3 mb-sm-0">
+      <p-select 
+        [options]="pen" 
+        [(ngModel)]="selectedPen" 
+        placeholder="Pen" 
+        class="w-100"
+        (ngModelChange)="updateQueryParams()" />
+    </div>
+    <div class="col-md mb-3 mb-sm-0">
+      <p-select 
+        [options]="status" 
+        [(ngModel)]="selectedStatus"
+        placeholder="Status" 
+        class="w-100"
+        (ngModelChange)="updateQueryParams()" />
+    </div>
+    <div class="col-md-auto mb-3 mb-sm-0">
+      <p-button 
+        label="Clear Filters" 
+        icon="pi pi-times" 
+        [outlined]="true"
+        severity="secondary"
+        size="small"
+        (onClick)="clearFilters()" />
+    </div>
+  </div>
+  <div class="list-content">
+    <div class="row">
+      @for (cow of filteredCows$ | async; track cow.id) {
+        <div class="col-md-4 mb-3">
+          <app-cow-card [cow]="cow" />
+        </div>
+      } @empty {
+        <div class="col-12">
+          <p class="text-center text-muted mt-4">No cows found matching your filters.</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>

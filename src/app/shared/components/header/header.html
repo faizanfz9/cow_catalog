@@ -1,0 +1,10 @@
+<header class="header">
+  <div class="d-flex justify-content-between align-items-center">
+    <h6 class="title">Cow Catalog</h6>
+    @if(showAddButton) {
+        <p-button routerLink="/add" label="+ Add Cow" />
+    }@else {
+        <p-button routerLink="/" label="Back" />
+    }
+  </div>
+</header>

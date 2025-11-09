@@ -1,0 +1,9 @@
+<p-card class="cowCard" header="{{ 'Tag: ' + cow.id }}">
+    <p class="m-1">Sex: {{ cow.sex }}</p>
+    <p class="m-1">Pen: {{ cow.pen }}</p>
+    <p class="m-1">Status: {{ cow.status }}</p>
+    <p class="m-1">Last Event Date: {{ cow.lastEventDate | date }}</p>
+    <span class="viewIcon" [routerLink]="['/', cow.id]">
+        <p-inputicon class="pi pi-arrow-right" />
+    </span>
+</p-card>

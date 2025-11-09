@@ -1,0 +1,13 @@
+.cowCard {
+    position: relative;
+    box-shadow: 0 0px 5px rgba(0,0,0,.15);
+    .viewIcon {
+        position: absolute;
+        bottom: 35px;
+        right: 30px;
+        cursor: pointer;
+        .pi {
+            color: #334155;
+        }
+    }
+}
